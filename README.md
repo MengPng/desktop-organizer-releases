@@ -1,2 +1,3 @@
-# desktop-organizer-releases
-桌面整理的安装包下载
+# 桌面整理
+
+这里是“桌面整理”的安装包下载，请到 Releases 页面获取最新版本。
