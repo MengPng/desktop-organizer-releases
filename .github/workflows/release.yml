@@ -1,0 +1,26 @@
+# 公开仓库 desktop-organizer-releases 的工作流。release.ps1 把它和安装包一起打上标签推过去，由那边建 Release。
+# 那边的 main 上也要放一份同样的，GitHub 才认得它；没自动触发时可在 Actions 里手动运行补发。
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 已推送的标签，如 v0.3.5
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - name: 建 Release
+        run: gh release create "$TAG" DesktopOrganizer-Setup-* --verify-tag --title "$TAG" --notes "桌面整理 $TAG。下载 zip，解压后运行里面的安装程序。"
+        env:
+          GH_TOKEN: ${{ github.token }}
